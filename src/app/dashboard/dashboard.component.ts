@@ -9,16 +9,16 @@ import { AuthService } from '../services/auth.service';
 export class DashboardComponent {
   user: string | null = '';
 
-  constructor(private auth: AuthService, private router: Router) {
-    this.user = this.auth.getUser();
-  }
+  constructor(private router: Router) {}
 
   irClientes() {
     this.router.navigate(['/clientes']);
   }
-
-  logout() {
-    this.auth.logout();
-    this.router.navigate(['/login']);
+  irProductos() {
+    this.router.navigate(['/productos']); 
   }
+  logout() { 
+    this.router.navigate(['/login']); 
+  }
+  
 }

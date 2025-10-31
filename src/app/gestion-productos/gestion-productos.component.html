@@ -1,0 +1,57 @@
+<mat-card class="card">
+  <!-- CABECERA BONITA -->
+  <div class="card-header">
+    <mat-icon>inventory_2</mat-icon>
+    <h2>Gestión de productos (Actividad 2)</h2>
+  </div>
+
+  <!-- FORMULARIO -->
+  <form class="grid">
+    <!-- Código -->
+    <mat-form-field appearance="outline">
+    <mat-label>Código del producto</mat-label>
+    <mat-icon matPrefix>qr_code_2</mat-icon>
+        <input matInput type="text" name="codigo" [(ngModel)]="codigoProducto" />
+    <mat-hint>Ejemplo: A001</mat-hint>
+    </mat-form-field>
+
+    <!-- Nombre -->
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre del producto</mat-label>
+      <mat-icon matPrefix>shopping_cart</mat-icon>
+      <input matInput type="text" name="nombre" [(ngModel)]="nombreProducto" />
+    </mat-form-field>
+
+    <!-- Costo -->
+    <mat-form-field appearance="outline">
+      <mat-label>Costo</mat-label>
+      <span matPrefix>$&nbsp;</span>
+      <input matInput type="number" name="costo" [(ngModel)]="costoProducto" step="0.01" />
+      <mat-hint>Debe ser mayor a 0</mat-hint>
+    </mat-form-field>
+
+    <!-- Precio -->
+    <mat-form-field appearance="outline">
+    <mat-label>Precio del producto</mat-label>
+    <mat-icon matPrefix>attach_money</mat-icon>
+    <input matInput type="number" name="precio" [(ngModel)]="precioProducto" step="0.01" />
+    <mat-hint>Rango: 10 a 100</mat-hint>
+    </mat-form-field>
+
+    <!-- Valor -->
+    <mat-form-field appearance="outline">
+    <mat-label>Valor</mat-label>
+    <mat-icon matPrefix>calculate</mat-icon>
+    <input matInput type="number" name="valor" [(ngModel)]="valorProducto" step="0.01" />
+    </mat-form-field>
+
+    <!-- Botón -->
+    <div class="actions">
+    <button mat-raised-button color="primary" type="button" (click)="agregarProducto()">
+        <mat-icon>save</mat-icon>&nbsp;Guardar
+      </button>
+    </div>
+  </form>
+
+  <p class="msg" *ngIf="mensaje">{{ mensaje }}</p>
+</mat-card>
